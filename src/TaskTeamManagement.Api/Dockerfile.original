@@ -1,0 +1,23 @@
+# Build
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY TaskTeamManagement.Domain/TaskTeamManagement.Domain.csproj TaskTeamManagement.Domain/
+COPY TaskTeamManagement.Application/TaskTeamManagement.Application.csproj TaskTeamManagement.Application/
+COPY TaskTeamManagement.Infrastructure/TaskTeamManagement.Infrastructure.csproj TaskTeamManagement.Infrastructure/
+COPY TaskTeamManagement.Api/TaskTeamManagement.Api.csproj TaskTeamManagement.Api/
+
+RUN dotnet restore TaskTeamManagement.Api/TaskTeamManagement.Api.csproj
+
+COPY . .
+RUN dotnet publish TaskTeamManagement.Api/TaskTeamManagement.Api.csproj -c Release -o /app/publish /p:UseAppHost=false
+
+# Runtime
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENV ASPNETCORE_URLS=http://+:8080
+ENV ASPNETCORE_ENVIRONMENT=Development
+ENV DOTNET_EnableDiagnostics=0
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "TaskTeamManagement.Api.dll"]
