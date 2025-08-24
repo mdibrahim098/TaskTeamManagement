@@ -80,3 +80,20 @@ dotnet test
 - Change `Jwt:SecretKey` for production use.
 - This sample seeds default users and a default team on startup.
 - The RabbitMQ consumer just logs messages (base consumer). You can extend it to write a DB log if you wish.
+
+  ## **Prerequisites**
+
+- [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+- [SQL Server 2022](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
+- [Visual Studio 2022](https://visualstudio.microsoft.com/) or VS Code
+- Optional: Docker (for containerization)
+
+---
+
+## **Setup & Run**
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repo-url>
+cd TaskTeamManagement
